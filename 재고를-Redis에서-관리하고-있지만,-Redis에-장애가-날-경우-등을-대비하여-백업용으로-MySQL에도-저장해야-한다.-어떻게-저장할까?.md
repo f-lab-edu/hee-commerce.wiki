@@ -1,10 +1,10 @@
-# 문제
+# 🧨 문제
 - 재고를 Redis에서 관리하고 있지만, Redis에 장애가 날 경우 등을 대비하여 백업용으로 MySQL에도 저장해야 한다. 어떻게 저장할까?
 
-# 결론
+# 🎯 결론
 - MySQL에 time_deal_product_inventory_event_history을 따로 만들어서 재고 이력 관리하기로 했습니다.
 
-# 결론을 내리기까지 스스로에게 던진 질문
+# 🤔 결론을 내리기까지 스스로에게 던진 질문
 ## (1) deal_product 테이블에 inventory 필드가 있는데,  time_deal_product_inventory_event_history 따로 테이블로 만든 이유는 무엇인가요?
 ![스크린샷 2023-08-30 오후 2 35 00](https://github.com/f-lab-edu/hee-commerce/assets/60481383/ff98912a-b457-40dc-a781-55da82ca7fbf)
 
