@@ -19,8 +19,14 @@
 - 그런데, 비정규화로 인해 부분 주문이 아닌 전체 주문의 경우, user_order_qauntity와 real_order_quantity의 값이 중복되어 불필요한 데이터가 저장되는 문제가 있었습니다.
 
 ## 2. 추가 보완점 개선 
-- 필드명을 original_order_quantity_for_parita_order로 수정하고, Null 값을 허용하여, 불필요하게 데이터가 중복되어 저장되지 않게 하였습니다.
+ 필드명을 original_order_quantity_for_partial_order_order로 수정하고, Null 값을 허용하여, 불필요하게 데이터가 중복되어 저장되지 않게 하였습니다.
+
+
+### (1) 필드명 변경
+ 
 <img width="856" alt="스크린샷 2024-09-06 오후 10 52 13" src="https://github.com/user-attachments/assets/a4d1f2b0-6c6d-46a2-a665-a983497b5ae8">
+
+### (2) Null 허용
 
 - 다만, Null을 허용할 경우, ~ 우려되었지만, ~
 
