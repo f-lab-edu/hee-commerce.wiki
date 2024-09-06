@@ -14,19 +14,19 @@
 ## 1. 개선책
 - 데이터 관리와 쿼리 복잡성을 줄이기 위해 테이블을 비정규화하여, 하나의 쿼리로 데이터를 처리할 수 있도록 제안했습니다. 이를 통해 개발자는 복잡한 트랜잭션 관리와 조인 쿼리 작성 부담을 덜 수 있었습니다.
 
-  <img width="661" alt="스크린샷 2024-09-06 오후 9 56 06" src="https://github.com/user-attachments/assets/9a536530-c38b-40cd-87c6-44d0604e58ef">
+  <img width="664" alt="스크린샷 2024-09-06 오후 10 51 34" src="https://github.com/user-attachments/assets/b2d8952a-b854-4b88-82f3-69e0144f59b7">
 
 - 그런데, 비정규화로 인해 부분 주문이 아닌 전체 주문의 경우, user_order_qauntity와 real_order_quantity의 값이 중복되어 불필요한 데이터가 저장되는 문제가 있었습니다.
 
 ## 2. 추가 보완점 개선 
 - 필드명을 original_order_quantity_for_parita_order로 수정하고, Null 값을 허용하여, 불필요하게 데이터가 중복되어 저장되지 않게 하였습니다.
-<img width="857" alt="스크린샷 2024-09-06 오후 9 56 18" src="https://github.com/user-attachments/assets/40d97fd7-f046-4bc2-9c37-351886dc6d78">
+<img width="856" alt="스크린샷 2024-09-06 오후 10 52 13" src="https://github.com/user-attachments/assets/a4d1f2b0-6c6d-46a2-a665-a983497b5ae8">
 
 - 다만, Null을 허용할 경우, ~ 우려되었지만, ~
 
 
 # 최종 결과물
-![hee-commerce-비정규화와 컬럼명 변경으로 로직 및 테이블 구조 단순화 drawio](https://github.com/user-attachments/assets/7469877e-9498-40b9-a5c1-e531bc2a21b7)
+<img width="1263" alt="스크린샷 2024-09-06 오후 10 52 31" src="https://github.com/user-attachments/assets/522b819d-0bc4-42d3-b7d6-5102a4703c0a">
 
 # 성과
 1. 데이터베이스 스키마를 단순화하여 애플리케이션 로직이 효율적으로 개선되었고, 복잡한 트랜잭션 처리와 조인 쿼리의 필요성이 사라졌습니다.
