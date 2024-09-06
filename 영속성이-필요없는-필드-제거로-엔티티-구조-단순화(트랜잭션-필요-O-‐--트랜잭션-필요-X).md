@@ -13,9 +13,11 @@
 
 # 개선 과정
 ## 1. 도메인 분석
+```bash
 특징 1. ~ 상황이라, 상품의 상태는 클라이언트에서 보여져야 하는 값입니다.
 특징 2. 이 상태값은 상품의 재고 상태에 따라 결정됩니다. 
 특징 3. 상품의 상태 값으 영속성이 필수가 아니다.
+```
 
 - dealProductStatus는
 
@@ -24,12 +26,22 @@
 
 ## 3. 다양한 해결 방법 모색 : 클라이언트에서 재고 수에 따른 상품의 상태 값 표시 vs 서버에서 DB에 저장하지 않지만, 상품의 상태 값까지 계산해서 던져주기
 
+
+
 ## 4. 최종 해결책 선택
-### (1) 도메인 분석
+### (1) 방법 2를 선택한 이유
 
-### (2) 방법 2를 선택한 이유
+- DealProductStatus 필드를 DealProductSummaryResponse에서만 관리하도록 수정하기 위해 다음 작업을 했습니다.
+1. `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제
+2. `DealProductStatus` 가진 `DealProductSummaryForUI` 추가 
 
-##  (3) 추가 보완점 개선 : ForUI 클래스 추가
+- 먼저, 지금 상태를 판단하는 로직이 프론트로 노출되어도 되는 정보들이지만, 추후에 확장되어서 프론트에서 노출되어서 안되는 로직 있을 수 있다는 상황을 가정했습니다. 
+1. 프론트에서 보여줘야하는 정보지만, DB에 저장할 필요가 없는 필드라고 판단해서, `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제했습니다.  
+2. 프론트에서 필요한 정보이니, 클라이언트에서 내려줄 때만 필요하다고 생각해서, `DealProductStatus` 가진 `DealProductSummaryForUI` 추가했습니다.
+
+
+
+##  (2) 추가 보완점 개선 : ForUI 클래스 추가
 
 # 최종 결과물 (draw.io로 그린 최종 로직)
 
