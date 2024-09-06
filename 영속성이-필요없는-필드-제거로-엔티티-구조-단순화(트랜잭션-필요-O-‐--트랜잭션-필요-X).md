@@ -49,7 +49,12 @@
 
 1. 프론트에서 보여줘야하는 정보지만, DB에 저장할 필요가 없는 필드라고 판단해서, `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제했습니다.  
 
+
+
 # 성과
+1. 불필요한 DB 필드(DealProductStatus)를 제거함으로써 시스템을 간소화했습니다.
+2. Redis에서 상품 상태를 갱신할 필요가 없어져 트랜잭션 복잡성이 감소했습니다.
+3. 서버에서 로직을 관리하여 추후 변경 가능성을 고려하면서도 민감한 정보 노출을 방지했습니다.
 
 
 
