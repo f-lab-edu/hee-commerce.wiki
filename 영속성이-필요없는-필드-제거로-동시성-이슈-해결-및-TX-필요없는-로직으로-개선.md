@@ -66,28 +66,16 @@
 
 ## 4. 최종 해결책 선택
 ### (1) 방법 2를 선택한 이유
-- 지금 상태를 판단하는 로직이 프론트로 노출되어도 되는 정보들이지만, 추후에 확장되어서 프론트에서 노출되어서 안되는 로직(예 : 영업비밀 로직)이 있을 수 있다고 생각했습니다.
-- 따라서, 서버에서 상품의 상태 값을 계산하여 클라이언트에게 주기로 했습니다.
-- 다만, 상품 조회 API의 
+- 지금 상품의 상태를 판단하는 로직이 프론트로 노출되어도 되는 정보들이지만, 확장성을 고려해 보면, 프론트에서 노출되어서 안되는 로직(예 : 영업비밀 로직)이 있을 수 있다고 판단했기 때문입니다.
 
-##  (2) 추가 보완점 개선 : DealProductSummaryForUI 클래스 추가
-- 프론트에서 필요한 정보이니, 클라이언트에서 내려줄 때만 필요하다고 생각해서, `DealProductStatus` 가진 `DealProductSummaryForUI` 추가했습니다.
-
-- DealProductStatus 필드를 DealProductSummaryResponse에서만 관리하도록 수정하기 위해 다음 작업을 했습니다.
-1. `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제
-2. `DealProductStatus` 가진 `DealProductSummaryForUI` 추가 
-
-1. 프론트에서 보여줘야하는 정보지만, DB에 저장할 필요가 없는 필드라고 판단해서, `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제했습니다.  
-2. 프론트에서 필요한 정보이니, 클라이언트에서 내려줄 때만 필요하다고 생각해서, `DealProductStatus` 가진 `DealProductSummaryForUI` 추가했습니다.
-
+## 5. 추가 보완점 개선 : DealProductSummaryForUI 클래스 추가
+- 이전 로직의 경우, 상품 목록 조회시, DB에서 조회한 그대로 클라이언트에 줘도 괜찮았기 때문에, `DealProductSummary` 하나의 클래스만 필요했습니다.
+- 그런데, 이제 DB에서 조회한 데이터와 클라이언트에 필요한 데이터가 다르므로, `DealProductStatus` 가진 `DealProductSummaryForUI`를 하나 더 추가해서, ~ 시켰습니다. 
 
 
 # 최종 결과물 (draw.io로 그린 최종 로직)
-
-
 1. 프론트에서 보여줘야하는 정보지만, DB에 저장할 필요가 없는 필드라고 판단해서, `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제했습니다.  
-
-
+2. 프론트에서 필요한 정보이니, 클라이언트에서 내려줄 때만 필요하다고 생각해서, `DealProductStatus` 가진 `DealProductSummaryForUI` 추가했습니다.
 
 # 성과
 1. 불필요한 DB 필드(DealProductStatus)를 제거함으로써 시스템을 간소화했습니다.
