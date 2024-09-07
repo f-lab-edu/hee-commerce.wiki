@@ -34,16 +34,13 @@
 
 
 #### 단점 2. 데이터 중복 저장
-- 비즈니스적으로 **전체 주문**이 **부분 주문**보다 더 많이 발생합니다.
-- 그러나, **비정규화**로 인해 전체 주문의 경우, `user_order_quantity`와 `real_order_quantity` 값이 중복 저장되는 문제가 발생했습니다.
-- 이는 **불필요한 데이터 저장**으로 인해 **스토리지 효율성**이 저하될 수 있는 단점이 있습니다.
+- 비즈니스적으로 전체 주문이 부분 주문보다 더 많이 발생합니다.
+- 비정규화로 인해 전체 주문의 경우, `user_order_quantity`와 `real_order_quantity` 값이 중복 저장되는 문제가 발생합니다.
+- 이는  불필요한 데이터 저장으로 스토리지 효율성을 저하시키는 문제를 초래할 수 있고, 주문 수량이 두 개의 필드에 저장됨으로써 혼동을 일으킬 수 있습니다.
 
 
-
-
-
-## 3. 추가 보완점 개선 
-- 필드명을 user_order_quantity -> original_order_quantity_for_partial_order_order로 수정하고, Null 값을 허용하여, 불필요하게 데이터가 중복되어 저장되지 않게 하였습니다.
+## 3. 추가 보완점 개선
+- 위와 같은 단점을 보완하기 위해 필드명을 `user_order_quantity` -> `original_order_quantity_for_partial_order_order`로 수정하고, Null 값을 허용하도록 필드의 제약을 완화했습니다.
 
 <img width="854" alt="스크린샷 2024-09-07 오후 3 56 48" src="https://github.com/user-attachments/assets/f426bb58-93ee-4520-b32c-69f3b175c2fa">
 
