@@ -18,13 +18,13 @@
 ```
 
 ## 2. 개선책 : 비정규화
-- 
-
-
-
-- 데이터 관리와 쿼리 복잡성을 줄이기 위해 테이블을 비정규화하여, 하나의 쿼리로 데이터를 처리할 수 있도록 제안했습니다. 
+- order와 partial order 테이블을 order 테이블 하나로 비정규화하였습니다.
 
   <img width="657" alt="스크린샷 2024-09-07 오후 3 56 36" src="https://github.com/user-attachments/assets/cfd41d00-f547-47e1-8cde-2bb6dc59c408">
+
+
+데이터 관리와 쿼리 복잡성을 줄이기 위해
+
 
 ### (1) 비정규화를 선택한 이유
 
@@ -40,16 +40,20 @@
 
 
 ## 3. 추가 보완점 개선 
- 필드명을 original_order_quantity_for_partial_order_order로 수정하고, Null 값을 허용하여, 불필요하게 데이터가 중복되어 저장되지 않게 하였습니다.
+- 필드명을 user_order_quantity -> original_order_quantity_for_partial_order_order로 수정하고, Null 값을 허용하여, 불필요하게 데이터가 중복되어 저장되지 않게 하였습니다.
 
-
-### (1) 필드명 변경
- 
 <img width="854" alt="스크린샷 2024-09-07 오후 3 56 48" src="https://github.com/user-attachments/assets/f426bb58-93ee-4520-b32c-69f3b175c2fa">
 
-### (2) Null 허용
+### (1) 필드명 변경 이유 
+
+
+### (2) Null 허용 이유
+- 
 
 - 다만, Null을 허용할 경우, ~ 우려되었지만, ~
+
+
+
 
 
 # 최종 결과물
