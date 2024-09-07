@@ -1,7 +1,7 @@
 # 배경
 - 재고가 0은 아니지만 사용자가 요청한 주문 수량보다 적을 경우, 부분 주문을 허용하는 비즈니스 정책을 세웠습니다.
 - 이런 부분 주문 데이터 위한 기존 테이블 구조는 다음과 같이 order 테이블과 partial_order 테이블로 분리된 **정규화된 구조**였습니다.
- <img width="561" alt="스크린샷 2024-09-06 오후 10 47 20" src="https://github.com/user-attachments/assets/52391007-2e62-4e1a-af90-75f6a6f7a167">
+ <img width="552" alt="스크린샷 2024-09-07 오후 3 56 13" src="https://github.com/user-attachments/assets/70979436-7104-47ad-9b45-23dc5e9a0928">
 
 - 이러한 구조는 부분 주문 처리를 위해 항상 order와 partial_order의 데이터 관리를 원자성 있게 개발자가 관리해줘야 하는 불편함이 있습니다. 
 - 예를 들면, 개발자가 트랜잭션 처리 및 데이터 일관성을 보장하는 복잡한 작업을 수동으로 처리해야 합니다.
@@ -24,7 +24,7 @@
 
 - 데이터 관리와 쿼리 복잡성을 줄이기 위해 테이블을 비정규화하여, 하나의 쿼리로 데이터를 처리할 수 있도록 제안했습니다. 
 
-  <img width="664" alt="스크린샷 2024-09-06 오후 10 51 34" src="https://github.com/user-attachments/assets/b2d8952a-b854-4b88-82f3-69e0144f59b7">
+  <img width="657" alt="스크린샷 2024-09-07 오후 3 56 36" src="https://github.com/user-attachments/assets/cfd41d00-f547-47e1-8cde-2bb6dc59c408">
 
 ### (1) 비정규화를 선택한 이유
 
@@ -45,7 +45,7 @@
 
 ### (1) 필드명 변경
  
-<img width="856" alt="스크린샷 2024-09-06 오후 10 52 13" src="https://github.com/user-attachments/assets/a4d1f2b0-6c6d-46a2-a665-a983497b5ae8">
+<img width="854" alt="스크린샷 2024-09-07 오후 3 56 48" src="https://github.com/user-attachments/assets/f426bb58-93ee-4520-b32c-69f3b175c2fa">
 
 ### (2) Null 허용
 
@@ -53,7 +53,7 @@
 
 
 # 최종 결과물
-<img width="1263" alt="스크린샷 2024-09-06 오후 10 52 31" src="https://github.com/user-attachments/assets/522b819d-0bc4-42d3-b7d6-5102a4703c0a">
+<img width="1272" alt="스크린샷 2024-09-07 오후 3 56 59" src="https://github.com/user-attachments/assets/49c07a59-e5b5-454e-a537-50c1e34aca53">
 
 # 성과
 1. 데이터베이스 스키마를 단순화하여 애플리케이션 로직이 효율적으로 개선되었고, 복잡한 트랜잭션 처리와 조인 쿼리의 필요성이 사라졌습니다.
