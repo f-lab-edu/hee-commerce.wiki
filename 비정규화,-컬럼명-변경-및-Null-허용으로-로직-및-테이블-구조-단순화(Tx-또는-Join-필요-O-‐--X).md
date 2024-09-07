@@ -18,15 +18,12 @@
 ```
 
 ## 2. 개선책 : 비정규화
-- order와 partial order 테이블을 order 테이블 하나로 비정규화하였습니다.
+- 데이터 관리와 쿼리 복잡성을 줄이기 위해 order와 partial order 테이블을 order 테이블 하나로 비정규화하였습니다.
 
   <img width="657" alt="스크린샷 2024-09-07 오후 3 56 36" src="https://github.com/user-attachments/assets/cfd41d00-f547-47e1-8cde-2bb6dc59c408">
 
-
-데이터 관리와 쿼리 복잡성을 줄이기 위해
-
-
-### (1) 비정규화를 선택한 이유
+### (1) 정규화 -> 비정규화를 선택한 이유
+- 
 
 - 데이터 관리와 쿼리 복잡성을 줄이기 위해 이를 통해 개발자는 복잡한 트랜잭션 관리와 조인 쿼리 작성 부담을 덜 수 있었습니다.
 
@@ -45,10 +42,13 @@
 <img width="854" alt="스크린샷 2024-09-07 오후 3 56 48" src="https://github.com/user-attachments/assets/f426bb58-93ee-4520-b32c-69f3b175c2fa">
 
 ### (1) 필드명 변경 이유 
-
+- 비정규화로 인해 기존 필드명(`user_order_quantity`)에서는 부분 주문과 관련된 의미를 명확히 드러내지 않았습니다. 
+- 따라서, 필드명을 `original_order_quantity_for_partial_order_order`로 변경하여, 부분 주문의 의도를 명확히 전달할 수 있도록 했습니다.
 
 ### (2) Null 허용 이유
 - 
+
+
 
 - 다만, Null을 허용할 경우, ~ 우려되었지만, ~
 
