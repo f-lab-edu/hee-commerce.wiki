@@ -55,7 +55,7 @@ int inventoryAfterDecrease = inventoryCommandRepository.decrease(...); // Redis�
 
 // (2) 재고 사후 검증
 if(inventoryAfterDecrease < 0) { // 재고 감소가 되지 않아야 되는데, 감소가 된 경우이다. 재고 조회시의 재고량과 실제 감소시킬 떄의 재고량이 달라진 경우에 발생 함.
-      inventoryCommandRepository.increase(...); // rollback
+      inventoryCommandRepository.increase(...); // rollback 처리로 재고 복구
 }
 ``` 
 
