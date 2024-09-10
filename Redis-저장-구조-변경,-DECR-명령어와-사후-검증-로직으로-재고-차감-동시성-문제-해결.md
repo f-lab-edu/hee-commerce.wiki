@@ -32,7 +32,7 @@
 
 ## 과정 1. Redis DECR을 활용하기 위해 Redis의 저장 구조 변경(딜 상품과 재고 통합형 -> 분리형)
 ### (1) 딜 상품과 재고 통합형과 분리형 저장 구조의 CRUD 상황별 로직 정리
-![스크린샷 2023-08-29 오후 7 29 28](https://github.com/f-lab-edu/hee-commerce/assets/60481383/ebb62220-11f8-4bc0-adc6-0e292fb35c7d)
+<img width="577" alt="스크린샷 2024-09-10 오후 8 11 56" src="https://github.com/user-attachments/assets/bfd6785b-147f-48bc-8f4d-6a915ee659cf">
 
 ### (2) 딜 상품과 재고 통합형과 분리형 저장 구조의 장단점
 
