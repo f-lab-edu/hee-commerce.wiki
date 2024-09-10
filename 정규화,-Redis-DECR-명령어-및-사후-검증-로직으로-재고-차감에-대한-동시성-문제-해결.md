@@ -49,20 +49,17 @@
 | 4 |   | 주문량 1개로 재고 감소(DECR): <br>0(현재 재고량) - 1(현재 주문량) <br> = -1(차감 후 재고량) | 🧨 차감되지 않아야 하는데, 차감됨 |
 
 ### (2) 해결책
-- 다음 코드처럼 Redis의 DECR 명령어 실행 후 return 값(차감 후 Redis의 저장된 재고량)을 활용하여 재고를 사후 검증 로직을 추가하고,
-
-- 따라서, 다음과 같이 Redis의 DECR 명령어 실행 후 return 값(차감 후 Redis의 저장된 재고량)을 활용하여 재고를 사후 검증하는 방법으로 하고, 잘못 감소가 이루어진 경우, Rollback 해준다면, 최종적으로 데이터의 일관성을 맞춰지게 되어, 분산락을 사용하지 않으면서 데이터 일관성 보장할 수 있었습니다.
-
+- 다음 코드처럼 Redis의 DECR 명령어 실행 후 return 값(차감 후 Redis의 저장된 재고량)을 활용하여 사후 재고 검증 로직을 추가하였습니다.
 ```java
 // (1) 주문 처리로 인한 재고 감소
-int inventoryAfterDecrease = inventoryCommandRepository.decrease(...);
+int inventoryAfterDecrease = inventoryCommandRepository.decrease(...); // Redis의 DECR 명령어 사용
 
 // (2) 재고 사후 검증
 if(inventoryAfterDecrease < 0) { // 재고 감소가 되지 않아야 되는데, 감소가 된 경우이다. 재고 조회시의 재고량과 실제 감소시킬 떄의 재고량이 달라진 경우에 발생 함.
       inventoryCommandRepository.increase(...); // rollback
 }
 ``` 
-- 
+- 이로 인해, 재고가 잘못 감소된 경우, Rollback 해주어서, 데이터 무결성을 보장해주었습니다. 
 
 | 단계 | 2개 주문하는 A 트랜잭션 | 1개 주문하는 B 트랜잭션 | 비고 |
 |:---:|:---:|:---:|:---:|
