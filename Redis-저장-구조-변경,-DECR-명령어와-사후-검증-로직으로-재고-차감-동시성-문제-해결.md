@@ -1,9 +1,6 @@
 # 배경
-- 기존에는 재고를 다음과 같은 형태로 Redis에 저장하는 구조였습니다.
-<img width="181" alt="스크린샷 2024-09-08 오후 5 32 50" src="https://github.com/user-attachments/assets/6b008f29-1104-4ba5-a929-ffc666ff307f">
-
-- 이러한 구조의 경우, 주문 처리로 인한 재고 감소 로직은 다음과 같습니다.
-<img width="498" alt="스크린샷 2024-09-08 오후 5 56 52" src="https://github.com/user-attachments/assets/498665bf-47c9-4335-84d4-7662f23c2a7b">
+- 기존에는 Redis에 딜상품과 재고가 통합된 구조로 저장되어 있어서, 주문 처리로 인한 재고 감소 로직은 다음과 같았습니다.
+  <img width="792" alt="스크린샷 2024-09-10 오후 6 33 39" src="https://github.com/user-attachments/assets/605b7457-da93-4a81-843e-cf0361855828">
 
 - 이 로직은 여러 트랜잭션이 동시에 접근하는 경우, 다음과 같이 데이터 일관성이 깨지는 동시성 이슈 문제가 발생할 수 있습니다.
 
