@@ -67,16 +67,16 @@
 ### (1) 배경
 - Redis의 DECR 명령어는 원자적으로 작동하지만, 다음과 같이 멀티 서버 환경에서 동시 접근 시 재고 조회와 감소가 비동기적으로 발생하면서 재고가 음수로 내려가서 데이터 무결성이 깨지는 문제가 발생할 수 있습니다. 
 ```java
-            // 재고 조회
-            int inventory = inventoryQueryRepository.get(dealProductUuid);
+// 재고 조회
+int inventory = inventoryQueryRepository.get(dealProductUuid);
 
-            // 재고 검증
-            if(inventory <= 0 || orderForm.getRealOrderQuantity() > inventory) {
-                throw new OrderOverStockException();
-            }
+// 재고 검증
+if(inventory <= 0 || orderForm.getRealOrderQuantity() > inventory) {
+     throw new OrderOverStockException();
+}
 
-            // 재고 감소
-            int inventoryAfterDecrease = inventoryCommandRepository.decrease(....);
+// 재고 감소
+int inventoryAfterDecrease = inventoryCommandRepository.decrease(....);
 ```
 
 
@@ -90,10 +90,18 @@
 ### (2) 해결책
 - 다음 코드처럼 Redis의 DECR 명령어 실행 후 반환된 값을 활용하여 사후 재고 검증 로직을 추가하였고, 잘못 차감된 경우에는 Rollback을 통해 데이터 무결성을 유지할 수 있었습니다.
 ```java
-// (1) 주문 처리로 인한 재고 감소
+// (1) 재고 조회
+int inventory = inventoryQueryRepository.get(dealProductUuid);
+
+// (2) 재고 사전 검증
+if(inventory <= 0 || orderForm.getRealOrderQuantity() > inventory) {
+     throw new OrderOverStockException();
+}
+
+// (3) 주문 처리로 인한 재고 감소
 int inventoryAfterDecrease = inventoryCommandRepository.decrease(...); // Redis의 DECR 명령어 사용
 
-// (2) 재고 사후 검증
+// (4) 재고 사후 검증
 if(inventoryAfterDecrease < 0) { // 재고 감소가 되지 않아야 되는데, 감소가 된 경우이다. 재고 조회시의 재고량과 실제 감소시킬 떄의 재고량이 달라진 경우에 발생 함.
       inventoryCommandRepository.increase(...); // rollback 처리로 재고 복구
 }
