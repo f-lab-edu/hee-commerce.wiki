@@ -67,15 +67,15 @@
 ### (1) 배경
 - Redis의 DECR 명령어는 원자적으로 작동하지만, 다음과 같이 멀티 서버 환경에서 동시 접근 시 재고 조회와 감소가 비동기적으로 발생하면서 재고가 음수로 내려가서 데이터 무결성이 깨지는 문제가 발생할 수 있습니다. 
 ```java
-// 재고 조회
+// (1) 재고 조회
 int inventory = inventoryQueryRepository.get(dealProductUuid);
 
-// 재고 검증
+// (2) 재고 검증
 if(inventory <= 0 || orderForm.getRealOrderQuantity() > inventory) {
      throw new OrderOverStockException();
 }
 
-// 재고 감소
+// (3) 재고 감소
 int inventoryAfterDecrease = inventoryCommandRepository.decrease(....);
 ```
 
