@@ -56,10 +56,10 @@
 
 
 - 이로 인해 `재고 차감` 로직에서는 분산락이 필요 없어졌습니다.
-<img width="598" alt="스크린샷 2024-11-07 오후 10 20 47" src="https://github.com/user-attachments/assets/06874e45-7ab4-45ed-8d0f-b3ead282b27f">
+<img width="800" alt="스크린샷 2024-11-07 오후 10 20 47" src="https://github.com/user-attachments/assets/06874e45-7ab4-45ed-8d0f-b3ead282b27f">
 
 - 또한, `딜 상품 목록 조회` 로젝에서는 트랜잭션이 필요없게 되었습니다.
-<img width="833" alt="스크린샷 2024-11-07 오후 10 21 24" src="https://github.com/user-attachments/assets/17e75fdf-f11c-4076-8415-a75aecba7cb5">
+<img width="1000" alt="스크린샷 2024-11-07 오후 10 21 24" src="https://github.com/user-attachments/assets/17e75fdf-f11c-4076-8415-a75aecba7cb5">
 
 - 그 결과, 로직은
 
