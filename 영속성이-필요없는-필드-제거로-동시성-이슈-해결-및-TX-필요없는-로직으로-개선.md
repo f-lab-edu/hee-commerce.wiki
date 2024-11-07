@@ -51,8 +51,21 @@
 - 기존에는 DB에서 조회한 데이터를 그대로 클라이언트에 전달했으나, 이제는 클라이언트에서 필요로 하는 데이터가 달라졌습니다. 이를 위해 `DealProductStatus` 필드를 포함한 `DealProductSummaryForUI` 클래스를 추가하여, 클라이언트에 필요한 데이터를 별도로 관리하게 했습니다.
 
 # 최종 결과
+- 클라이언트가 필요한 정보인 `상품의 상태`를 DB에는 저장하지 않고, DB에서 조회한 데이터를 기반으로 서버에서 계산해서 응답해줌으로써,
+- `재고 차감` 로직에서는 분산락이 필요없어졌고,
+<img width="598" alt="스크린샷 2024-11-07 오후 10 20 47" src="https://github.com/user-attachments/assets/06874e45-7ab4-45ed-8d0f-b3ead282b27f">
+- `딜 상품 목록 조회` 로젝에서는 트랜잭션이 필요없게 되었습니다.
+<img width="833" alt="스크린샷 2024-11-07 오후 10 21 24" src="https://github.com/user-attachments/assets/17e75fdf-f11c-4076-8415-a75aecba7cb5">
+
+
+
+
+
+
+
 1. 프론트에서 보여줘야하는 정보지만, DB에 저장할 필요가 없는 필드라고 판단해서, `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제했습니다.  
 2. 프론트에서 필요한 정보이니, 클라이언트에서 내려줄 때만 필요하다고 생각해서, `DealProductStatus` 가진 `DealProductSummaryForUI` 추가했습니다.
+
 
 - (링크 첨부)
 
