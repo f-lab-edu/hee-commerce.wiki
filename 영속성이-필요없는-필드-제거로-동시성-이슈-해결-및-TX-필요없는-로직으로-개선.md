@@ -59,9 +59,6 @@
 <img width="1000" alt="스크린샷 2024-11-07 오후 10 21 24" src="https://github.com/user-attachments/assets/17e75fdf-f11c-4076-8415-a75aecba7cb5">
 
 
-1. 프론트에서 보여줘야하는 정보지만, DB에 저장할 필요가 없는 필드라고 판단해서, `TimeDealProductEntity`와 `DealProductSummary`의 `DealProductStatus` 필드 삭제했습니다.  
-2. 프론트에서 필요한 정보이니, 클라이언트에서 내려줄 때만 필요하다고 생각해서, `DealProductStatus` 가진 `DealProductSummaryForUI` 추가했습니다.
-
 # 성과
 1. 트랜잭션이나 분산락 없이도 데이터 일관성을 유지하면서 클라이언트에 필요한 정보를 효과적으로 전달할 수 있는 로직을 구현함으로써, 유지보수성을 향상시켰습니다.
 2. 서버에서 로직을 관리하여 추후 변경 가능성을 고려하면서도 민감한 정보 노출을 방지했습니다.
