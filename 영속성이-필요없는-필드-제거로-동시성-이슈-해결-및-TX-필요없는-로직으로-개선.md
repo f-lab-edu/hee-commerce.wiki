@@ -7,7 +7,8 @@
 
 <img width="800" alt="스크린샷 2024-11-07 오후 9 34 39" src="https://github.com/user-attachments/assets/25340cfc-6672-4a60-a48b-7399fdfe83eb">
 
-- `딜 상품 목록 조회`로직에서는 **트랜잭션(Tx)**이 필요했습니다.
+- `딜 상품 목록 조회`로직에서는 **트랜잭션**(TX)이 필요했습니다.
+
 
 <img width="800" alt="스크린샷 2024-11-07 오후 9 34 51" src="https://github.com/user-attachments/assets/22503f19-b419-45b4-84c1-7c2c13b2db18">
 
