@@ -69,21 +69,11 @@
 
 | 단계 | 2개 주문하는 A 트랜잭션 | 1개 주문하는 B 트랜잭션 | 비고 |
 |:---:|:---:|:---:|:---:|
-| 1 | 재고 조회: 2개 |   |   |
-| 2 |   | 재고 조회: 2개 |   |
-| 3 | 주문량 2개로 재고 감소(DECR): <br>2(현재 재고량) - 2(현재 주문량) <br> = 0 (차감 후 재고량) |   |   |
-| 4 |   | 주문량 1개로 재고 감소(DECR): <br>0(현재 재고량) - 1(현재 주문량) <br> = -1(차감 후 재고량) | 🧨 차감되지 않아야 하는데, 차감됨 |
+| 1 | 주문량 2개로 재고 감소(DECR): <br>2(현재 재고량) - 2(현재 주문량) <br> = 0 (차감 후 재고량) |   |   |
+| 2 |   | 주문량 1개로 재고 감소(DECR): <br>0(현재 재고량) - 1(현재 주문량) <br> = -1(차감 후 재고량) | 🧨 차감되지 않아야 하는데, 차감됨 |
 
 ```java
-// (1) 재고 조회
-int inventory = inventoryQueryRepository.get(dealProductUuid);
-
-// (2) 재고 검증
-if(inventory <= 0 || orderForm.getRealOrderQuantity() > inventory) {
-     throw new OrderOverStockException();
-}
-
-// (3) 재고 감소
+// (1) 재고 감소
 int inventoryAfterDecrease = inventoryCommandRepository.decrease(....);
 ```
 
@@ -91,18 +81,10 @@ int inventoryAfterDecrease = inventoryCommandRepository.decrease(....);
 ### (2) 해결책
 - 다음 코드처럼 Redis의 DECR 명령어 실행 후 반환된 값을 활용하여 사후 재고 검증 로직을 추가하였고, 잘못 차감된 경우에는 Rollback을 통해 데이터 무결성을 유지할 수 있었습니다.
 ```java
-// (1) 재고 조회
-int inventory = inventoryQueryRepository.get(dealProductUuid);
-
-// (2) 재고 사전 검증
-if(inventory <= 0 || orderForm.getRealOrderQuantity() > inventory) {
-     throw new OrderOverStockException();
-}
-
-// (3) 주문 처리로 인한 재고 감소
+// (1) 주문 처리로 인한 재고 감소
 int inventoryAfterDecrease = inventoryCommandRepository.decrease(...); // Redis의 DECR 명령어 사용
 
-// (4) 재고 사후 검증
+// (2) 재고 사후 검증
 if(inventoryAfterDecrease < 0) { // 재고 감소가 되지 않아야 되는데, 감소가 된 경우이다. 재고 조회시의 재고량과 실제 감소시킬 떄의 재고량이 달라진 경우에 발생 함.
       inventoryCommandRepository.increase(...); // rollback 처리로 재고 복구
 }
@@ -110,11 +92,9 @@ if(inventoryAfterDecrease < 0) { // 재고 감소가 되지 않아야 되는데,
 
 | 단계 | 2개 주문하는 A 트랜잭션 | 1개 주문하는 B 트랜잭션 | 비고 |
 |:---:|:---:|:---:|:---:|
-| 1 | 재고 조회: 2개 |   |   |
-| 2 |   | 재고 조회: 2개 |   |
-| 3 | 주문량 2개로 재고 감소(DECR): <br>2(현재 재고량) - 2(현재 주문량) <br> = 0 (차감 후 재고량) |   |   |
-| 4 |   | 주문량 1개로 재고 감소(DECR): <br>0(현재 재고량) - 1(현재 주문량) <br> = -1(차감 후 재고량) | 🧨 차감됨 <br> 차감(=주문 처리)되지 않아야 하는데 |
-| 5 |   | 주문량 1개 만큼 Rollback : <br>-1(현재 재고량) + 1(현재 주문량) <br> = 0(rollback 후 재고량) | ✨ 재고 원상 복구 <br> 차감(=주문 처리)되지 않아야 했기 때문에 |
+| 1 | 주문량 2개로 재고 감소(DECR): <br>2(현재 재고량) - 2(현재 주문량) <br> = 0 (차감 후 재고량) |   |   |
+| 2 |   | 주문량 1개로 재고 감소(DECR): <br>0(현재 재고량) - 1(현재 주문량) <br> = -1(차감 후 재고량) | 🧨 차감됨 <br> 차감(=주문 처리)되지 않아야 하는데 |
+| 3 |   | 주문량 1개 만큼 Rollback : <br>-1(현재 재고량) + 1(현재 주문량) <br> = 0(rollback 후 재고량) | ✨ 재고 원상 복구 <br> 차감(=주문 처리)되지 않아야 했기 때문에 |
 
 # 최종 결과물
 <img width="1150" alt="스크린샷 2024-09-10 오후 8 03 30" src="https://github.com/user-attachments/assets/6ce9ffa0-77f4-4348-9f19-fa306ca3b751">
